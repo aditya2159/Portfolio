@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Shinde — Web Developer &amp; Cybersecurity</title>
+<style>
+  :root{
+    --bg: #0B1220;
+    --surface: #121B2C;
+    --surface-2: #172236;
+    --line: #253147;
+    --text: #E7ECF3;
+    --muted: #8FA0BD;
+    --accent: #4FD1C5;
+    --accent-warm: #F2B85C;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --display: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --body: 'Inter', 'Segoe UI', sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  ::selection{ background: var(--accent); color: #06110F; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  /* subtle network-node background texture */
+  .bg-grid{
+    position: fixed; inset: 0; z-index: -1; opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(79,209,197,0.07), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(242,184,92,0.05), transparent 40%);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,18,32,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 16px 28px; max-width: 980px; margin:0 auto;
+  }
+  .nav-id{
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links{ display:flex; gap: 24px; font-family: var(--mono); font-size: 13px; }
+  .nav-links a{ color: var(--muted); transition: color 0.2s ease; }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-links span{ color: var(--accent); }
+  @media (max-width: 640px){ .nav-links{ gap:14px; } .nav-links .lbl{ display:none; } }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{ padding: 90px 0 70px; }
+  .terminal{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#EB6259; } .dot.y{ background:#F5BD4F; } .dot.g{ background:#61C554; }
+  .term-title{ margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body{
+    padding: 28px 26px 32px;
+    font-family: var(--mono);
+    font-size: 15px;
+  }
+  .term-line{ color: var(--muted); margin-bottom: 6px; }
+  .term-line .prompt{ color: var(--accent); }
+  .type-out{
+    display:inline-block; white-space: normal; overflow: hidden;
+    border-right: 2px solid var(--accent);
+  }
+  .term-output{
+    margin-top: 14px; padding-top: 16px; border-top: 1px dashed var(--line);
+  }
+  .hero-name{
+    font-family: var(--display);
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .hero-role{
+    color: var(--accent-warm);
+    font-family: var(--mono);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .hero-desc{ color: var(--muted); max-width: 560px; font-size: 15.5px; }
+
+  .hero-actions{ margin-top: 26px; display:flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13px;
+    padding: 11px 18px; border-radius: 6px;
+    border: 1px solid var(--line);
+    transition: all 0.2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{ background: var(--accent); color: #06231F; border-color: var(--accent); font-weight:600; }
+  .btn.primary:hover{ background: #6EE0D5; }
+  .btn.ghost{ color: var(--text); }
+  .btn.ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- SECTION LABELS (code-comment style) ---------- */
+  .section{ padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-label{
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .sec-label .cm{ color: #566181; }
+  .sec-title{
+    font-family: var(--display); font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 600; margin-bottom: 28px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text{ color: var(--muted); max-width: 640px; font-size: 16px; }
+  .about-text strong{ color: var(--text); font-weight: 600; }
+
+  /* ---------- SKILLS as CLI flags ---------- */
+  .skill-group{ margin-bottom: 22px; }
+  .skill-group h4{
+    font-family: var(--mono); font-size: 12.5px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+  }
+  .flags{ display:flex; flex-wrap: wrap; gap: 10px; }
+  .flag{
+    font-family: var(--mono); font-size: 13px;
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 7px 12px; border-radius: 6px; color: var(--text);
+  }
+  .flag::before{ content: "--"; color: var(--muted); }
+
+  /* ---------- EXPERIENCE timeline ---------- */
+  .timeline{ position: relative; padding-left: 26px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background: var(--line);
+  }
+  .tl-item{ position: relative; margin-bottom: 34px; }
+  .tl-item::before{
+    content:""; position:absolute; left:-26px; top:5px;
+    width:11px; height:11px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-role{ font-family: var(--display); font-size: 18px; font-weight:600; }
+  .tl-meta{ font-family: var(--mono); font-size: 12.5px; color: var(--accent-warm); margin: 4px 0 10px; }
+  .tl-item ul{ color: var(--muted); font-size: 14.5px; padding-left: 18px; }
+  .tl-item li{ margin-bottom: 5px; }
+  .tl-item .stack{
+    margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+  }
+  .tl-item .stack span{ color: var(--accent); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px){ .proj-grid{ grid-template-columns: 1fr; } }
+  .proj-card{
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 24px; transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .proj-card:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .proj-num{ font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .proj-card h3{ font-family: var(--display); font-size: 19px; margin-bottom: 12px; }
+  .proj-card ul{ color: var(--muted); font-size: 14px; padding-left: 18px; }
+  .proj-card li{ margin-bottom: 6px; }
+
+  /* ---------- CERTS ---------- */
+  .certs{ display:flex; flex-wrap: wrap; gap: 16px; }
+  .cert-card{
+    flex: 1 1 240px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px; display:flex; align-items:center; gap: 14px;
+  }
+  .cert-badge{
+    width: 42px; height:42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-weight:700; font-size: 13px; color:#06110F; flex-shrink:0;
+  }
+  .cert-name{ font-weight:600; font-size: 14.5px; }
+  .cert-issuer{ font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top:3px; }
+
+  /* ---------- STRENGTHS / LANG grid ---------- */
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 640px){ .two-col{ grid-template-columns: 1fr; gap: 30px; } }
+  .list-plain{ list-style:none; }
+  .list-plain li{
+    color: var(--muted); font-size: 14.5px; padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .list-plain li:last-child{ border-bottom:none; }
+  .list-plain li::before{ content: "▹ "; color: var(--accent); }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    padding: 60px 0 50px; border-top: 1px solid var(--line);
+    text-align:center;
+  }
+  footer .sec-label{ justify-content:center; display:flex; }
+  footer h2{ font-family: var(--display); font-size: clamp(24px,4vw,34px); margin-bottom: 16px; }
+  footer p{ color: var(--muted); margin-bottom: 26px; }
+  .contact-row{ display:flex; gap: 16px; justify-content:center; flex-wrap: wrap; }
+  .foot-note{ margin-top: 50px; color:#566181; font-family: var(--mono); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-id">aditya<span style="color:var(--muted)">@</span>portfolio<span style="color:var(--muted)">:~$</span></div>
+    <nav class="nav-links">
+      <a href="#about"><span>01</span> <span class="lbl">about</span></a>
+      <a href="#skills"><span>02</span> <span class="lbl">skills</span></a>
+      <a href="#experience"><span>03</span> <span class="lbl">experience</span></a>
+      <a href="#projects"><span>04</span> <span class="lbl">projects</span></a>
+      <a href="#contact"><span>05</span> <span class="lbl">contact</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <div class="term-title">whoami — bash</div>
+    </div>
+    <div class="term-body">
+      <div class="term-line"><span class="prompt">$</span> whoami</div>
+      <div class="term-output">
+        <div class="hero-name">Aditya Shinde</div>
+        <div class="hero-role">&gt; Web Developer · Cybersecurity Enthusiast</div>
+        <p class="hero-desc">BSc Computer Science graduate building secure, functional web applications and exploring network security. Based in Panvel, Navi Mumbai — open to freelance work and full-time roles.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">./contact --me</a>
+          <a class="btn ghost" href="#projects">./view --projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="about">
+  <div class="sec-label"><span class="cm">//</span> 01_about</div>
+  <h2 class="sec-title">Profile Summary</h2>
+  <p class="about-text">
+    Motivated Computer Science graduate <strong>currently pursuing a Cyber Security course</strong>, with a strong foundation in networking, system security, and programming. Passionate about identifying vulnerabilities and securing systems — eager to apply practical knowledge in real-world environments, whether that's building a client's website or hardening a network.
+  </p>
+</section>
+
+<section class="section wrap" id="skills">
+  <div class="sec-label"><span class="cm">//</span> 02_skills</div>
+  <h2 class="sec-title">Technical Skills</h2>
+
+  <div class="skill-group">
+    <h4>Cyber Security</h4>
+    <div class="flags">
+      <div class="flag">network-security</div>
+      <div class="flag">ethical-hacking-basics</div>
+      <div class="flag">vulnerability-assessment</div>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Tools</h4>
+    <div class="flags">
+      <div class="flag">wireshark</div>
+      <div class="flag">nmap</div>
+      <div class="flag">metasploit</div>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Networking</h4>
+    <div class="flags">
+      <div class="flag">tcp-ip</div>
+      <div class="flag">dns</div>
+      <div class="flag">firewalls</div>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h4>Web &amp; Systems</h4>
+    <div class="flags">
+      <div class="flag">html</div>
+      <div class="flag">laravel-basic</div>
+      <div class="flag">wordpress</div>
+      <div class="flag">windows</div>
+      <div class="flag">linux</div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="experience">
+  <div class="sec-label"><span class="cm">//</span> 03_experience</div>
+  <h2 class="sec-title">Experience</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-role">Web Developer</div>
+      <div class="tl-meta">ONEPAGEINFO · May 2025 – August 2025</div>
+      <ul>
+        <li>Developed and maintained websites using HTML, basic Laravel, and WordPress</li>
+        <li>Designed responsive and user-friendly web layouts</li>
+        <li>Optimized website performance for better speed and usability</li>
+        <li>Collaborated with team members to implement client requirements</li>
+        <li>Gained hands-on experience in real-world web development projects</li>
+      </ul>
+      <div class="stack">stack: <span>HTML</span> · <span>Laravel</span> · <span>WordPress</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="projects">
+  <div class="sec-label"><span class="cm">//</span> 04_projects</div>
+  <h2 class="sec-title">Projects</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-num">proj_01</div>
+      <h3>Online Examination System</h3>
+      <ul>
+        <li>Web-based application for conducting online exams</li>
+        <li>User authentication for students and admins</li>
+        <li>Exam creation, timer-based tests, and result generation</li>
+        <li>Basic data security and input validation</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">proj_02</div>
+      <h3>Teacher-Subject Allocation System</h3>
+      <ul>
+        <li>Web app to allocate teachers to subjects efficiently</li>
+        <li>Structured database to manage teacher and subject data</li>
+        <li>User-friendly interfaces for input and management</li>
+        <li>Automated subject assignment logic, reducing manual effort</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="certifications">
+  <div class="sec-label"><span class="cm">//</span> 05_certifications</div>
+  <h2 class="sec-title">Certifications</h2>
+  <div class="certs">
+    <div class="cert-card">
+      <div class="cert-badge">CC<br>NA</div>
+      <div>
+        <div class="cert-name">Cisco Certified Network Associate</div>
+        <div class="cert-issuer">Cisco · 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">CE<br>H</div>
+      <div>
+        <div class="cert-name">Certified Ethical Hacker</div>
+        <div class="cert-issuer">EC-Council · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="more">
+  <div class="sec-label"><span class="cm">//</span> 06_more</div>
+  <h2 class="sec-title">Strengths &amp; Languages</h2>
+  <div class="two-col">
+    <div>
+      <h4 style="font-family:var(--mono);font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Strengths</h4>
+      <ul class="list-plain">
+        <li>Strong analytical and problem-solving abilities</li>
+        <li>Quick learner with adaptability to new technologies</li>
+        <li>High attention to detail</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:var(--mono);font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Languages &amp; Education</h4>
+      <ul class="list-plain">
+        <li>English · Hindi · Marathi</li>
+        <li>B.Sc. Computer Science — Mumbai University, 2025</li>
+        <li>Cyber Security Course — YuHasPro Institute (ongoing)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-label"><span class="cm">//</span> contact</div>
+    <h2>Let's work together</h2>
+    <p>Panvel, Navi Mumbai &nbsp;·&nbsp; Open to freelance &amp; full-time opportunities</p>
+    <div class="contact-row">
+      <a class="btn primary" href="mailto:adityashinde2159@gmail.com">adityashinde2159@gmail.com</a>
+      <a class="btn ghost" href="tel:+919594774021">+91 9594774021</a>
+    </div>
+    <div class="foot-note">$ echo "thanks for stopping by" &gt;&gt; guestbook.log</div>
+  </div>
+</footer>
+
+<script>
+  // Typing effect for the whoami output line only (progressive reveal of role line)
+  document.addEventListener('DOMContentLoaded', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = document.querySelector('.hero-role');
+    if(!el || reduce) return;
+    var full = el.textContent;
+    el.textContent = '';
+    var i = 0;
+    function tick(){
+      if(i <= full.length){
+        el.textContent = full.slice(0, i);
+        i++;
+        setTimeout(tick, 28);
+      }
+    }
+    tick();
+  });
+</script>
+
+</body>
+</html>
